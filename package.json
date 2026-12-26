@@ -1,0 +1,77 @@
+{
+  "name": "@wudadev/config",
+  "version": "0.0.0",
+  "description": "Shared Oxlint, Oxfmt and TypeScript configurations",
+  "keywords": [
+    "oxfmt",
+    "oxlint",
+    "tsconfig",
+    "typescript",
+    "wudadev"
+  ],
+  "homepage": "https://www.wudadev.com",
+  "license": "MIT",
+  "author": "Huijie Wei",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wudadev/config.git"
+  },
+  "files": [
+    "oxfmt",
+    "oxlint",
+    "tsconfig"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./oxfmt": {
+      "types": "./oxfmt/index.d.ts",
+      "import": "./oxfmt/index.js"
+    },
+    "./oxlint": {
+      "types": "./oxlint/index.d.ts",
+      "import": "./oxlint/index.js"
+    },
+    "./oxlint/*": {
+      "types": "./oxlint/configs/*.d.ts",
+      "import": "./oxlint/configs/*.js"
+    },
+    "./tsconfig/*.json": "./tsconfig/*.json",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "changeset": "changeset",
+    "format": "oxfmt",
+    "lint": "oxlint",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.2.0",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "lefthook": "^2.3.3"
+  },
+  "peerDependencies": {
+    "oxfmt": ">=0.84.0 <1.0.0",
+    "oxlint": "^1.99.0",
+    "tsrs": "^7.1.0",
+    "typescript": "^7.1.0"
+  },
+  "peerDependenciesMeta": {
+    "tsrs": {
+      "optional": true
+    },
+    "typescript": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+  },
+  "packageManager": "pnpm@12.30.1"
+}
