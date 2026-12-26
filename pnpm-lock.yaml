@@ -198,6 +198,10 @@ snapshots:
 					"specifier": "^1.99.0",
 					"version": "1.99.0",
 				},
+				"oxlint-plugin-solidjs": {
+					"specifier": ">=0.3.0 <1.0.0",
+					"version": "0.3.0",
+				},
 				"tsrs": {
 					"specifier": "^7.1.0",
 					"version": "7.1.0",
@@ -1654,6 +1658,21 @@ snapshots:
 				"@oxfmt/binding-win32-arm64-msvc": "0.84.0",
 				"@oxfmt/binding-win32-ia32-msvc": "0.84.0",
 				"@oxfmt/binding-win32-x64-msvc": "0.84.0",
+			},
+		},
+
+		"oxlint-plugin-solidjs@0.3.0": {
+			"integrity": "sha512-n5EiX2gkJJkXNJm8DqAVgmS55D67B99SLvR/3f7fdkM7cs4du/0SypAcZPq57Ky7RlTeU+1SmMV1EW1OaOzOMw==",
+			"engines": {"node": "^20.19.0 || >=22.12.0"},
+			"peerDependencies": {
+				"eslint": {
+					"specifier": ">=9",
+					"optional": true,
+				},
+				"oxlint": {
+					"specifier": ">=1.70.0 <2",
+					"version": "1.99.0",
+				},
 			},
 		},
 

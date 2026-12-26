@@ -8,14 +8,16 @@ WudaDev 通用配置，包含 `Oxlint`、`Oxfmt` 和 `TypeScript` 配置。
 pnpm add -D @wudadev/config oxlint oxfmt
 ```
 
-`typescript` 和 `tsrs` 在 `peerDependencies` 中标记为可选：
+`typescript`、`tsrs` 和 `oxlint-plugin-solidjs` 在 `peerDependencies` 中标记为可选：
 
 - 使用 TypeScript 配置（`@wudadev/config/tsconfig/*`）时需要 `typescript`；
 - 使用 TypeScript Lint 配置（`@wudadev/config/oxlint/typescript`）时需要 `tsrs`；
-- 仅使用 JavaScript Lint 配置或 Oxfmt 配置时无需安装这两项。
+- 使用 SolidJS Lint 配置（`@wudadev/config/oxlint/solidjs`）时需要 `oxlint-plugin-solidjs`；
+- 仅使用 JavaScript Lint 配置或 Oxfmt 配置时无需安装这些依赖。
 
 ```bash
 pnpm add -D tsrs typescript
+pnpm add -D oxlint-plugin-solidjs
 ```
 
 ## TypeScript 配置
@@ -52,7 +54,7 @@ Node 项目需要自行安装 `@types/node`，该预设会通过 `types: ["node"
 
 ```json
 {
-  "extends": "@wudadev/config/tsconfig/solid.json"
+  "extends": "@wudadev/config/tsconfig/solidjs.json"
 }
 ```
 
@@ -61,13 +63,13 @@ Node 项目需要自行安装 `@types/node`，该预设会通过 `types: ["node"
 - 所有预设继承 `tsconfig/base.json`，默认开启 `strict`、`exactOptionalPropertyTypes`、`noUncheckedIndexedAccess` 等严格检查。
 - 预设使用 `noEmit: true`，由打包器或其他工具负责生成产物。
 - `allowImportingTsExtensions: true` 依赖 `noEmit: true`（或 `emitDeclarationOnly: true`）；如需关闭 `noEmit`，请同步调整该选项。
-- `react.json` 和 `solid.json` 继承自 `web.json`，会在 Web 配置基础上设置对应的 JSX 选项。
+- `react.json` 和 `solidjs.json` 继承自 `web.json`，会在 Web 配置基础上设置对应的 JSX 选项。
 
 ## Oxlint 配置
 
-Oxlint 通过 `extends` 继承配置时，不会将 `env` 和 `ignorePatterns` 传递到根配置。
+Oxlint 通过 `extends` 继承配置时，不会将 `env`、`ignorePatterns` 和 `settings` 传递到根配置。
 因此请使用 `@wudadev/config/oxlint` 导出的 `oxlintConfig` 包装函数定义 `oxlint.config.ts`：
-它会递归收集所有 `extends` 配置中的 `env` 和 `ignorePatterns` 并提升到根配置，
+它会递归收集所有 `extends` 配置中的 `env`、`ignorePatterns` 和 `settings` 并提升到根配置，
 其余 `rules`、`categories`、`plugins`、`options` 仍由 Oxlint 原生 `extends` 合并。
 
 以下示例以 TypeScript 项目为例；JavaScript 项目请将 `typescriptConfig` 替换为 `javascriptConfig`。
@@ -143,6 +145,25 @@ export default oxlintConfig({
 
 `react.js` 会启用 `react`、`react-perf` 和 `jsx-a11y` 插件及其相关规则。
 
+### SolidJS 项目
+
+```ts
+// oxlint.config.ts
+import { oxlintConfig } from "@wudadev/config/oxlint";
+import solidjsConfig from "@wudadev/config/oxlint/solidjs";
+import typescriptConfig from "@wudadev/config/oxlint/typescript";
+
+export default oxlintConfig({
+  extends: [typescriptConfig, solidjsConfig],
+});
+```
+
+`solidjs.js` 面向 Solid 2，启用 `jsx-a11y` 和 `oxlint-plugin-solidjs`。使用前需安装 `oxlint-plugin-solidjs`。
+
+配置还通过 `settings["jsx-a11y"].attributes` 将 `for` 映射为 `htmlFor`，避免 `<label for="...">` 被误报；自定义组件可通过根配置的 `settings["jsx-a11y"].components` 映射为原生元素。
+
+Oxlint 内置的 `jsx-a11y/no-autofocus` 只识别 `autoFocus`，不会识别小写 `autofocus`。
+
 ### Vitest 项目
 
 ```ts
@@ -178,7 +199,6 @@ export default oxlintConfig({
 ### 注意事项
 
 - 仅支持在 `oxlint.config.ts` 中使用，不支持通过 `.oxlintrc.json` 配置。
-- 自定义根配置中的 `env` 和 `ignorePatterns` 会与从 `extends` 收集到的内容合并，根配置中的同名环境设置优先。
 
 ## Oxfmt 配置
 

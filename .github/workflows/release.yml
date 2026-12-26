@@ -16,19 +16,19 @@ jobs:
       id-token: write
       pull-requests: write
     steps:
-      - name: Checkout Repo
+      - name: Checkout Repository
         uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      - name: PNPM Setup
+      - name: Setup Node.js and PNPM
         uses: pnpm/setup@v3
         with:
           node-version-file: false
           runtime: node@lts
           cache: true
 
-      - name: Verify
+      - name: Run Lint and Type Checks
         run: pnpm lint && pnpm typecheck
 
       - name: Create Release Pull Request or Publish
