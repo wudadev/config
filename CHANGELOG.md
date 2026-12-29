@@ -1,5 +1,11 @@
 # @wudadev/config
 
+## 1.2.0
+
+### Minor Changes
+
+- [`0afc2c8`](https://github.com/wudadev/config/commit/0afc2c84a81e14b29a63515741c902c0d8f988e2a7b8c9808988c1b4622f3a58) - feat: switch `oxlint-plugin-solidjs` to `eslint-plugin-solid`
+
 ## 1.1.0
 
 ### Minor Changes
