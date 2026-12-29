@@ -36,6 +36,7 @@ export default defineConfig({
     "no-var": "error",
     "no-array-constructor": "error",
     "no-promise-executor-return": "error",
+    "no-undef": "error",
     "no-unexpected-multiline": "error",
     "no-useless-assignment": "error",
     "no-useless-call": "error",

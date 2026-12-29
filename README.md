@@ -8,16 +8,16 @@ WudaDev 通用配置，包含 `Oxlint`、`Oxfmt` 和 `TypeScript` 配置。
 pnpm add -D @wudadev/config oxlint oxfmt
 ```
 
-`typescript`、`tsrs` 和 `oxlint-plugin-solidjs` 在 `peerDependencies` 中标记为可选：
+`typescript`、`tsrs` 和 `eslint-plugin-solid` 在 `peerDependencies` 中标记为可选：
 
 - 使用 TypeScript 配置（`@wudadev/config/tsconfig/*`）时需要 `typescript`；
 - 使用 TypeScript Lint 配置（`@wudadev/config/oxlint/typescript`）时需要 `tsrs`；
-- 使用 SolidJS Lint 配置（`@wudadev/config/oxlint/solidjs`）时需要 `oxlint-plugin-solidjs`；
+- 使用 SolidJS Lint 配置（`@wudadev/config/oxlint/solidjs`）时需要 `eslint-plugin-solid`；
 - 仅使用 JavaScript Lint 配置或 Oxfmt 配置时无需安装这些依赖。
 
 ```bash
 pnpm add -D tsrs typescript
-pnpm add -D oxlint-plugin-solidjs
+pnpm add -D eslint-plugin-solid
 ```
 
 ## TypeScript 配置
@@ -158,11 +158,7 @@ export default oxlintConfig({
 });
 ```
 
-`solidjs.js` 面向 Solid 2，启用 `jsx-a11y` 和 `oxlint-plugin-solidjs`。使用前需安装 `oxlint-plugin-solidjs`。
-
-配置还通过 `settings["jsx-a11y"].attributes` 将 `for` 映射为 `htmlFor`，避免 `<label for="...">` 被误报；自定义组件可通过根配置的 `settings["jsx-a11y"].components` 映射为原生元素。
-
-Oxlint 内置的 `jsx-a11y/no-autofocus` 只识别 `autoFocus`，不会识别小写 `autofocus`。
+`solidjs.js` 面向 Solid 2，启用 `jsx-a11y` 和 `eslint-plugin-solid`。使用前需安装 `eslint-plugin-solid`。
 
 ### Vitest 项目
 

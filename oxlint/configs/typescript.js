@@ -63,6 +63,7 @@ export default defineConfig({
     {
       files: ["**/*.{ts,tsx,mts,cts}"],
       rules: {
+        "no-undef": "off",
         "typescript/no-unsafe-argument": "warn",
         "typescript/no-unsafe-assignment": "warn",
         "typescript/no-unsafe-call": "warn",

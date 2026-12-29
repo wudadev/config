@@ -3,6 +3,8 @@ import { defineConfig } from "oxlint";
 export default defineConfig({
   plugins: ["react", "react-perf", "jsx-a11y"],
   rules: {
+    "no-undef": "off",
+
     "react/button-has-type": "warn",
     "react/display-name": "error",
     "react/exhaustive-effect-dependencies": "error",
@@ -53,4 +55,12 @@ export default defineConfig({
       },
     ],
   },
+  overrides: [
+    {
+      files: ["**/*.{ts,tsx,mts,cts}"],
+      rules: {
+        "react/jsx-no-undef": "off",
+      },
+    },
+  ],
 });

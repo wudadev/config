@@ -1,13 +1,11 @@
+import solid from "eslint-plugin-solid/configs/v2";
 import { defineConfig } from "oxlint";
-import solidPlugin from "oxlint-plugin-solidjs";
-
-const recommended = solidPlugin.configs["recommended-v2"];
 
 export default defineConfig({
   plugins: ["jsx-a11y"],
-  jsPlugins: ["oxlint-plugin-solidjs"],
+  jsPlugins: ["eslint-plugin-solid"],
   settings: {
-    ...recommended.settings,
+    ...solid.settings,
     "jsx-a11y": {
       attributes: {
         for: ["htmlFor", "for"],
@@ -15,7 +13,16 @@ export default defineConfig({
     },
   },
   rules: {
-    ...recommended.rules,
-    "solidjs/jsx-uses-vars": "off",
+    ...solid.rules,
+    "no-undef": "off",
   },
+  overrides: [
+    {
+      files: ["**/*.{ts,tsx,mts,cts}"],
+      rules: {
+        "solid/jsx-no-undef": "off",
+        "solid/no-unknown-namespaces": "off",
+      },
+    },
+  ],
 });
