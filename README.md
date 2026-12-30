@@ -1,30 +1,32 @@
 # @wudadev/config
 
-WudaDev 通用配置，包含 `Oxlint`、`Oxfmt` 和 `TypeScript` 配置。
+[中文](./README.zh-CN.md)
 
-## 安装
+WudaDev shared configuration, including `Oxlint`, `Oxfmt`, and `TypeScript` configurations.
+
+## Installation
 
 ```bash
 pnpm add -D @wudadev/config oxlint oxfmt
 ```
 
-`typescript`、`tsrs` 和 `eslint-plugin-solid` 在 `peerDependencies` 中标记为可选：
+`typescript`, `tsrs`, and `eslint-plugin-solid` are marked as optional in `peerDependencies`:
 
-- 使用 TypeScript 配置（`@wudadev/config/tsconfig/*`）时需要 `typescript`；
-- 使用 TypeScript Lint 配置（`@wudadev/config/oxlint/typescript`）时需要 `tsrs`；
-- 使用 SolidJS Lint 配置（`@wudadev/config/oxlint/solidjs`）时需要 `eslint-plugin-solid`；
-- 仅使用 JavaScript Lint 配置或 Oxfmt 配置时无需安装这些依赖。
+- Required when using a TypeScript configuration (`@wudadev/config/tsconfig/*`): `typescript`
+- Required when using the TypeScript lint configuration (`@wudadev/config/oxlint/typescript`): `tsrs`
+- Required when using the SolidJS lint configuration (`@wudadev/config/oxlint/solidjs`): `eslint-plugin-solid`
+- None of these dependencies are required when using only the JavaScript lint configuration or the Oxfmt configuration.
 
 ```bash
 pnpm add -D tsrs typescript
 pnpm add -D eslint-plugin-solid
 ```
 
-## TypeScript 配置
+## TypeScript configuration
 
-将对应预设写入项目的 `tsconfig.json`。
+Add the corresponding preset to your project's `tsconfig.json`.
 
-### Node 项目
+### Node projects
 
 ```json
 {
@@ -32,9 +34,9 @@ pnpm add -D eslint-plugin-solid
 }
 ```
 
-Node 项目需要自行安装 `@types/node`，该预设会通过 `types: ["node"]` 加载 Node 全局类型。
+Node projects need to install `@types/node` themselves; this preset loads Node global types via `types: ["node"]`.
 
-### Web 项目
+### Web projects
 
 ```json
 {
@@ -42,7 +44,7 @@ Node 项目需要自行安装 `@types/node`，该预设会通过 `types: ["node"
 }
 ```
 
-### React 项目
+### React projects
 
 ```json
 {
@@ -50,7 +52,7 @@ Node 项目需要自行安装 `@types/node`，该预设会通过 `types: ["node"
 }
 ```
 
-### SolidJS 项目
+### SolidJS projects
 
 ```json
 {
@@ -58,23 +60,23 @@ Node 项目需要自行安装 `@types/node`，该预设会通过 `types: ["node"
 }
 ```
 
-### 说明
+### Notes
 
-- 所有预设继承 `tsconfig/base.json`，默认开启 `strict`、`exactOptionalPropertyTypes`、`noUncheckedIndexedAccess` 等严格检查。
-- 预设使用 `noEmit: true`，由打包器或其他工具负责生成产物。
-- `allowImportingTsExtensions: true` 依赖 `noEmit: true`（或 `emitDeclarationOnly: true`）；如需关闭 `noEmit`，请同步调整该选项。
-- `react.json` 和 `solidjs.json` 继承自 `web.json`，会在 Web 配置基础上设置对应的 JSX 选项。
+- All presets inherit from `tsconfig/base.json`, enabling strict checks such as `strict`, `exactOptionalPropertyTypes`, and `noUncheckedIndexedAccess` by default.
+- Presets use `noEmit: true`; bundlers or other tools are responsible for generating output.
+- `allowImportingTsExtensions: true` depends on `noEmit: true` (or `emitDeclarationOnly: true`); if you need to disable `noEmit`, adjust this option accordingly.
+- `react.json` and `solidjs.json` inherit from `web.json` and configure the corresponding JSX options on top of the Web configuration.
 
-## Oxlint 配置
+## Oxlint configuration
 
-Oxlint 通过 `extends` 继承配置时，不会将 `env`、`ignorePatterns` 和 `settings` 传递到根配置。
-因此请使用 `@wudadev/config/oxlint` 导出的 `oxlintConfig` 包装函数定义 `oxlint.config.ts`：
-它会递归收集所有 `extends` 配置中的 `env`、`ignorePatterns` 和 `settings` 并提升到根配置，
-其余 `rules`、`categories`、`plugins`、`options` 仍由 Oxlint 原生 `extends` 合并。
+When Oxlint inherits configuration via `extends`, it does not propagate `env`, `ignorePatterns`, and `settings` to the root configuration.
+Therefore, use the `oxlintConfig` wrapper function exported by `@wudadev/config/oxlint` to define `oxlint.config.ts`:
+it recursively collects `env`, `ignorePatterns`, and `settings` from all `extends` configurations and hoists them to the root configuration,
+while the remaining `rules`, `categories`, `plugins`, and `options` are still merged by Oxlint's native `extends`.
 
-以下示例以 TypeScript 项目为例；JavaScript 项目请将 `typescriptConfig` 替换为 `javascriptConfig`。
+The following examples use a TypeScript project; for JavaScript projects, replace `typescriptConfig` with `javascriptConfig`.
 
-### JavaScript Lint 配置
+### JavaScript lint configuration
 
 ```ts
 // oxlint.config.ts
@@ -86,7 +88,7 @@ export default oxlintConfig({
 });
 ```
 
-### TypeScript Lint 配置
+### TypeScript lint configuration
 
 ```ts
 // oxlint.config.ts
@@ -98,9 +100,9 @@ export default oxlintConfig({
 });
 ```
 
-`typescriptConfig` 已包含 `javascriptConfig`，并启用 `typeAware: true`，使用前需确保已安装 `tsrs`。
+`typescriptConfig` already includes `javascriptConfig` and enables `typeAware: true`; make sure `tsrs` is installed before use.
 
-### 浏览器环境
+### Browser environment
 
 ```ts
 // oxlint.config.ts
@@ -113,9 +115,9 @@ export default oxlintConfig({
 });
 ```
 
-`browser.js` 仅设置 `env.browser`，用于启用浏览器全局变量。
+`browser.js` only sets `env.browser` to enable browser globals.
 
-### Node 环境
+### Node environment
 
 ```ts
 // oxlint.config.ts
@@ -128,9 +130,9 @@ export default oxlintConfig({
 });
 ```
 
-`node.js` 会设置 `env.node`，启用 `node` 插件，并开启部分 Node 相关规则，例如 `node/no-sync`、`node/no-process-env`。
+`node.js` sets `env.node`, enables the `node` plugin, and turns on some Node-related rules, such as `node/no-sync` and `node/no-process-env`.
 
-### React 项目
+### React projects
 
 ```ts
 // oxlint.config.ts
@@ -143,9 +145,9 @@ export default oxlintConfig({
 });
 ```
 
-`react.js` 会启用 `react`、`react-perf` 和 `jsx-a11y` 插件及其相关规则。
+`react.js` enables the `react`, `react-perf`, and `jsx-a11y` plugins and their related rules.
 
-### SolidJS 项目
+### SolidJS projects
 
 ```ts
 // oxlint.config.ts
@@ -158,9 +160,9 @@ export default oxlintConfig({
 });
 ```
 
-`solidjs.js` 面向 Solid 2，启用 `jsx-a11y` 和 `eslint-plugin-solid`。使用前需安装 `eslint-plugin-solid`。
+`solidjs.js` targets Solid 2 and enables `jsx-a11y` and `eslint-plugin-solid`. `eslint-plugin-solid` must be installed before use.
 
-### Vitest 项目
+### Vitest projects
 
 ```ts
 // oxlint.config.ts
@@ -173,11 +175,11 @@ export default oxlintConfig({
 });
 ```
 
-`vitest.js` 会设置 `env.vitest` 并启用 `vitest` 插件。
+`vitest.js` sets `env.vitest` and enables the `vitest` plugin.
 
-### 按需组合
+### Composing as needed
 
-多个配置可以同时传入 `extends`：
+Multiple configurations can be passed to `extends` at the same time:
 
 ```ts
 // oxlint.config.ts
@@ -192,11 +194,11 @@ export default oxlintConfig({
 });
 ```
 
-### 注意事项
+### Notes
 
-- 仅支持在 `oxlint.config.ts` 中使用，不支持通过 `.oxlintrc.json` 配置。
+- Only supported in `oxlint.config.ts`; configuration via `.oxlintrc.json` is not supported.
 
-## Oxfmt 配置
+## Oxfmt configuration
 
 ```ts
 // oxfmt.config.ts
@@ -205,4 +207,4 @@ import { oxfmtConfig } from "@wudadev/config/oxfmt";
 export default oxfmtConfig({});
 ```
 
-`oxfmtConfig` 默认启用 import 排序与 `package.json` 排序（包含 scripts 排序），并传入 `OxfmtConfig` 可覆盖默认的排序与格式化规则。
+`oxfmtConfig` enables import sorting and `package.json` sorting (including scripts sorting) by default, and accepts an `OxfmtConfig` to override the default sorting and formatting rules.

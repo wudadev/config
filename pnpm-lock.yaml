@@ -319,7 +319,7 @@ snapshots:
 				"cac": "7.1.1",
 				"import-meta-resolve": "4.2.0",
 				"launch-editor": "2.14.2",
-				"package-manager-detector": "1.10.0",
+				"package-manager-detector": "1.11.0",
 				"semver": "7.8.6",
 				"tinyexec": "1.6.0",
 			},
@@ -346,7 +346,7 @@ snapshots:
 			"integrity": "sha512-zTZrJbfY81+/MsXsey6i3jQjpApz4PqRQ+nouHGDJhCa5sKCExwR9mZFQ/67lMsqZDNy2G2v3wTbzOmZ56EtaQ==",
 			"engines": {"node": "^22.11 || ^24 || >=26"},
 			"dependencies": {
-				"package-manager-detector": "1.10.0",
+				"package-manager-detector": "1.11.0",
 				"tinyexec": "1.6.0",
 			},
 		},
@@ -1759,8 +1759,8 @@ snapshots:
 			},
 		},
 
-		"package-manager-detector@1.10.0": {
-			"integrity": "sha512-FlC7wr4YYRfVyk1E3u3qwi7Vh6qVvPowYkHQSDEoSKCN0o0F7w0TzNfJSBb/1rwEQbU3c96Exx/2vMYiCIx+wQ==",
+		"package-manager-detector@1.11.0": {
+			"integrity": "sha512-HiGyGKQTLCkHDhTaAMMoxs72r4UeUPJrglRSTrj8QBCFcIQFJVU2jaEt2dMnZbiDFtg/ADjTjQRoXlX2uCrLEg==",
 		},
 
 		"parent-module@1.0.1": {
